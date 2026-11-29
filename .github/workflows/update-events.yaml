@@ -51,20 +51,21 @@ jobs:
           pnpm install --frozen-lockfile
 
       - name: Compute roundup week and target months
+        env:
+          TARGET_MONTH: ${{ inputs.target_month }}
         run: |
-          RUN_DATE="$(date -u +%Y-%m-%d)"
+          RUN_DATE="$(TZ=America/New_York date +%Y-%m-%d)"
           RUN_DAY="$(date -u -d "$RUN_DATE" +%u)"
-          # Sunday prepares the upcoming Monday–Sunday roundup. Manual runs retain the current week.
-          if [ "$GITHUB_EVENT_NAME" = "schedule" ] && [ "$RUN_DAY" -eq 7 ]; then
+          # Both Sunday triggers prepare the upcoming Monday–Sunday roundup.
+          if [ "$RUN_DAY" -eq 7 ]; then
             POST_DATE="$(date -u -d "${RUN_DATE} + 1 day" +%Y-%m-%d)"
           else
             POST_DATE="$(date -u -d "${RUN_DATE} - $((RUN_DAY - 1)) days" +%Y-%m-%d)"
           fi
           echo "POST_DATE=$POST_DATE" >> "$GITHUB_ENV"
 
-          TARGET_MONTH="${{ inputs.target_month }}"
           if [ -z "$TARGET_MONTH" ]; then
-            if [ "$GITHUB_EVENT_NAME" = "schedule" ]; then
+            if [ "$RUN_DAY" -eq 7 ] || [ "$GITHUB_EVENT_NAME" = "schedule" ]; then
               TARGET_MONTH="${POST_DATE:0:7}"
             else
               TARGET_MONTH="${RUN_DATE:0:7}"
