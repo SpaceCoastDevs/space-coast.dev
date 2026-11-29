@@ -2,8 +2,9 @@ name: Update Space Coast Events
 
 on:
   schedule:
-    # Every Sunday night at 03:00 UTC Monday (11:00 PM EDT / 10:00 PM EST).
-    - cron: "0 3 * * 1"
+    # Sunday morning in Florida, including across daylight saving changes.
+    - cron: "17 10 * * 0"
+      timezone: "America/New_York"
   workflow_dispatch:
     inputs:
       target_month:
@@ -49,11 +50,25 @@ jobs:
           corepack enable
           pnpm install --frozen-lockfile
 
-      - name: Compute target months
+      - name: Compute roundup week and target months
         run: |
+          RUN_DATE="$(date -u +%Y-%m-%d)"
+          RUN_DAY="$(date -u -d "$RUN_DATE" +%u)"
+          # Sunday prepares the upcoming Monday–Sunday roundup. Manual runs retain the current week.
+          if [ "$GITHUB_EVENT_NAME" = "schedule" ] && [ "$RUN_DAY" -eq 7 ]; then
+            POST_DATE="$(date -u -d "${RUN_DATE} + 1 day" +%Y-%m-%d)"
+          else
+            POST_DATE="$(date -u -d "${RUN_DATE} - $((RUN_DAY - 1)) days" +%Y-%m-%d)"
+          fi
+          echo "POST_DATE=$POST_DATE" >> "$GITHUB_ENV"
+
           TARGET_MONTH="${{ inputs.target_month }}"
           if [ -z "$TARGET_MONTH" ]; then
-            TARGET_MONTH="$(date -u +%Y-%m)"
+            if [ "$GITHUB_EVENT_NAME" = "schedule" ]; then
+              TARGET_MONTH="${POST_DATE:0:7}"
+            else
+              TARGET_MONTH="${RUN_DATE:0:7}"
+            fi
           fi
           if ! [[ "$TARGET_MONTH" =~ ^[0-9]{4}-(0[1-9]|1[0-2])$ ]]; then
             echo "target_month must use YYYY-MM format" >&2
@@ -75,10 +90,6 @@ jobs:
 
       - name: Create weekly event post
         run: |
-          RUN_DATE="$(date -u +%Y-%m-%d)"
-          RUN_DAY="$(date -u +%u)"
-          POST_DATE="$(date -u -d "${RUN_DATE} - $((RUN_DAY - 1)) days" +%Y-%m-%d)"
-          echo "POST_DATE=$POST_DATE" >> "$GITHUB_ENV"
           WEEK_END="$(date -u -d "${POST_DATE} + 6 days" +%Y-%m-%d)"
           WEEK_START_LABEL="$(date -u -d "$POST_DATE" '+%B %-d, %Y')"
           WEEK_END_LABEL="$(date -u -d "$WEEK_END" '+%B %-d, %Y')"
