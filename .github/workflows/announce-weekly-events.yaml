@@ -21,7 +21,6 @@ on:
           - all
           - facebook
           - bluesky
-          - x
           - discord
 
 permissions:
@@ -131,30 +130,6 @@ jobs:
             --data "$post_payload" \
             'https://bsky.social/xrpc/com.atproto.repo.createRecord'
 
-      - name: Post to X
-        id: post-x
-        if: github.event_name == 'push' || inputs.target == 'all' || inputs.target == 'x'
-        continue-on-error: true
-        env:
-          POST_URL: ${{ steps.post.outputs.url }}
-          X_USER_ACCESS_TOKEN: ${{ secrets.X_USER_ACCESS_TOKEN }}
-        run: |
-          if [ -z "$X_USER_ACCESS_TOKEN" ]; then
-            echo "X posting is not configured; skipping."
-            exit 0
-          fi
-
-          payload="$(jq -nc --arg url "$POST_URL" '{
-            text: "📅 This week’s Space Coast tech events are live! Browse local events and add them to your calendar: \($url)"
-          }')"
-
-          curl --fail-with-body --silent --show-error \
-            -X POST \
-            -H "Authorization: Bearer $X_USER_ACCESS_TOKEN" \
-            -H 'Content-Type: application/json' \
-            --data "$payload" \
-            'https://api.x.com/2/tweets'
-
       - name: Post to Discord local events channel
         id: post-discord
         if: github.event_name == 'push' || inputs.target == 'all' || inputs.target == 'discord'
@@ -189,14 +164,12 @@ jobs:
         env:
           FACEBOOK_OUTCOME: ${{ steps.post-facebook.outcome }}
           BLUESKY_OUTCOME: ${{ steps.post-bluesky.outcome }}
-          X_OUTCOME: ${{ steps.post-x.outcome }}
           DISCORD_OUTCOME: ${{ steps.post-discord.outcome }}
         run: |
           failed_targets=()
 
           [ "$FACEBOOK_OUTCOME" = "failure" ] && failed_targets+=("Facebook")
           [ "$BLUESKY_OUTCOME" = "failure" ] && failed_targets+=("Bluesky")
-          [ "$X_OUTCOME" = "failure" ] && failed_targets+=("X")
           [ "$DISCORD_OUTCOME" = "failure" ] && failed_targets+=("Discord")
 
           if [ "${#failed_targets[@]}" -gt 0 ]; then
