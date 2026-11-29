@@ -1,0 +1,19 @@
+{
+  "sourceIdentity": {
+    "provider": "meetup",
+    "id": "317556900"
+  },
+  "slug": "black-friday-take-the-bridge",
+  "title": "Black Friday: Take The Bridge",
+  "start": "2026-11-27T18:00:00-05:00",
+  "end": "2026-11-27T22:00:00-05:00",
+  "attendanceMode": "inPerson",
+  "organizer": {
+    "name": "Xelseor Mission Protocol Sim Crew Meetups",
+    "url": "https://www.meetup.com/melbourne-sci-fi-live-action-role-play-larp-meetup-group/"
+  },
+  "sourceUrl": "https://www.meetup.com/melbourne-sci-fi-live-action-role-play-larp-meetup-group/events/317556900/",
+  "description": "Join us on a simulated adventure. We'll provide tablets, or you can bring your own. The simulator will run in the browser of any laptop or tablet with an 8 inch screen or bigger. Come explore the galaxy, and work as a team to complete missions directed by our AI GameMaster.\n\nWe will have pizza for crew members trying the simulator.",
+  "imageUrl": "/event-images/source-b010daeb31fea57e.jpg",
+  "tags": ["community"]
+}

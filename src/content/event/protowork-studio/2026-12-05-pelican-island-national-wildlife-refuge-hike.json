@@ -1,0 +1,24 @@
+{
+  "sourceIdentity": {
+    "provider": "eventbrite",
+    "id": "2005485344652"
+  },
+  "slug": "pelican-island-national-wildlife-refuge-hike",
+  "title": "Pelican Island National Wildlife Refuge Hike",
+  "start": "2026-12-05T15:00:00-05:00",
+  "end": "2026-12-05T17:00:00-05:00",
+  "attendanceMode": "inPerson",
+  "organizer": {
+    "name": "Protowork•Studio",
+    "url": "https://www.eventbrite.com/o/protoworkstudio-76945735013"
+  },
+  "sourceUrl": "https://www.eventbrite.com/e/pelican-island-national-wildlife-refuge-hike-tickets-2005485344652",
+  "description": "Go hiking and birding with us at Pelican Island National Wildlife Refuge in Vero Beach!",
+  "imageUrl": "/event-images/source-62f624aa0900e8fd.jpg",
+  "cost": {
+    "type": "free",
+    "amount": 0,
+    "currency": "USD"
+  },
+  "tags": ["community"]
+}

@@ -1,0 +1,19 @@
+{
+  "sourceIdentity": {
+    "provider": "meetup",
+    "id": "317621104"
+  },
+  "slug": "melbourne-crew-night",
+  "title": "Melbourne Crew Night",
+  "start": "2026-12-25T18:00:00-05:00",
+  "end": "2026-12-25T21:00:00-05:00",
+  "attendanceMode": "inPerson",
+  "organizer": {
+    "name": "Xelseor Mission Protocol Sim Crew Meetups",
+    "url": "https://www.meetup.com/melbourne-sci-fi-live-action-role-play-larp-meetup-group/"
+  },
+  "sourceUrl": "https://www.meetup.com/melbourne-sci-fi-live-action-role-play-larp-meetup-group/events/317621104/",
+  "description": "Come join the Melbourne Crew as we venture in space.",
+  "imageUrl": "/event-images/source-8d0ef98d20b59515.jpg",
+  "tags": ["community"]
+}
