@@ -4,6 +4,13 @@
   "start": "2026-12-08T17:30:00-05:00",
   "end": "2026-12-08T19:30:00-05:00",
   "attendanceMode": "inPerson",
+  "location": {
+    "name": "Lakeside Social Viera",
+    "address": "2431 Town Center Avenue, Building 2",
+    "city": "Melbourne",
+    "region": "FL",
+    "postalCode": "32940"
+  },
   "organizer": {
     "name": "Network Launch",
     "url": "https://www.eventbrite.com/o/network-launch-107498260021"
@@ -17,6 +24,7 @@
     "currency": "USD"
   },
   "tags": ["community"],
+  "calendarId": "network-launch/2026-12-08-network-launch-florida-s-space-coast-ugly-sweater-edition-december-2026",
   "sourceIdentity": {
     "provider": "eventbrite",
     "id": "2002187118569"
