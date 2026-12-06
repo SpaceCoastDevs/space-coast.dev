@@ -13,9 +13,13 @@
   "imageUrl": "/event-images/source-6abc71b9cc8bab3b.jpg",
   "cost": {
     "type": "paid",
-    "amount": 13.32,
-    "maximumAmount": 115.61,
+    "amount": 0,
+    "maximumAmount": 144.02,
     "currency": "USD"
   },
-  "tags": ["community"]
+  "tags": ["community"],
+  "sourceIdentity": {
+    "provider": "eventbrite",
+    "id": "1986633331774"
+  }
 }

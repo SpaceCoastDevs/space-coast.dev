@@ -1,0 +1,24 @@
+{
+  "sourceIdentity": {
+    "provider": "eventbrite",
+    "id": "2002187138629"
+  },
+  "slug": "network-launch-florida-s-space-coast-january-2027",
+  "title": "NETWORK LAUNCH - FLORIDA'S SPACE COAST (JANUARY 2027)",
+  "start": "2027-01-19T17:30:00-05:00",
+  "end": "2027-01-19T19:30:00-05:00",
+  "attendanceMode": "inPerson",
+  "organizer": {
+    "name": "Network Launch",
+    "url": "https://www.eventbrite.com/o/network-launch-107498260021"
+  },
+  "sourceUrl": "https://www.eventbrite.com/e/network-launch-floridas-space-coast-january-2027-tickets-2002187138629",
+  "description": "Network Launch connects the military and civilian communities through accessible networking events.",
+  "imageUrl": "/event-images/source-9a0a0bc66e496cd9.jpg",
+  "cost": {
+    "type": "free",
+    "amount": 0,
+    "currency": "USD"
+  },
+  "tags": ["community"]
+}
