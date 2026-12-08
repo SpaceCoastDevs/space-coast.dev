@@ -1,4 +1,5 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
+import { isInAggregatedEventListings } from './event-calendar';
 
 export type Event = CollectionEntry<'event'>;
 
@@ -70,12 +71,14 @@ export const getEventsForMonth = async (month: string): Promise<Event[]> => {
 };
 
 export const getEventsForDateRange = async (start: string, end: string): Promise<Event[]> =>
-  (await getCollection('event'))
-    .filter((event) => {
-      const eventDates = getEventDates(event);
-      return eventDates[0] < end && eventDates[eventDates.length - 1] >= start;
-    })
-    .sort((a, b) => a.data.start.localeCompare(b.data.start));
+  (await getListedEvents()).filter((event) => {
+    const eventDates = getEventDates(event);
+    return eventDates[0] < end && eventDates[eventDates.length - 1] >= start;
+  });
 
 export const getAllEvents = async (): Promise<Event[]> =>
   (await getCollection('event')).sort((a, b) => a.data.start.localeCompare(b.data.start));
+
+// Keep direct event pages and downloads available while excluding exact mirrors from lists.
+export const getListedEvents = async (): Promise<Event[]> =>
+  (await getAllEvents()).filter(({ data }) => isInAggregatedEventListings(data));

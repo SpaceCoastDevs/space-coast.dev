@@ -27,11 +27,11 @@ export const getCalendarIdentity = (data: CalendarIdentity): string => {
   throw new Error(`Event needs an immutable calendarId: ${data.sourceUrl}`);
 };
 
-// Protowork's Dec 16 mirror. Meetup 316189328 remains the canonical feed entry.
+// Protowork's Dec 16 mirror. Meetup 316189328 remains the canonical listing.
 // Match the provider identity, not an importer-owned file or a presentation slug.
-const excludedFromAggregateFeed = JSON.stringify(['eventbrite', '2004500909179']);
-export const isInAggregateCalendarFeed = (data: CalendarIdentity): boolean =>
-  getProviderIdentity(data) !== excludedFromAggregateFeed;
+const excludedFromAggregatedListings = JSON.stringify(['eventbrite', '2004500909179']);
+export const isInAggregatedEventListings = (data: CalendarIdentity): boolean =>
+  getProviderIdentity(data) !== excludedFromAggregatedListings;
 
 /** Shared by feed and individual downloads. Never use start/date/title/slug as identity. */
 export const getEventCalendarUid = (event: { id: string; data: CalendarIdentity }): string => {

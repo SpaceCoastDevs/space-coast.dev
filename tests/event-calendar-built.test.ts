@@ -39,6 +39,7 @@ test('November/December individual downloads match the same feed occurrence', ()
 });
 
 test('exact December mirror is absent from aggregate but keeps its detail and individual download', () => {
+  assert.equal(mirrorPaths.size, 1);
   const canonical = feed.split('BEGIN:VEVENT').filter((event) => /\/events\/316189328\//.test(event));
   assert.equal(canonical.length, 1);
   assert.equal(uid(canonical[0]), 'e--r3jPIJ5Xg-FdHQyxJwrXUoURSY2Ib0jYHOQ6iAOU@space-coast.dev');
@@ -61,4 +62,10 @@ test('every other individual ICS uses an identity from the feed', () => {
       if (file.endsWith('.ics') && !mirrorPaths.has(path.slice(0, -4))) assert.ok(feedUids.includes(uid(read(path))!));
     }
   }
+});
+
+test('built daily list shows the canonical event but not the mirror', () => {
+  const html = read('2026-12-16/index.html');
+  assert.match(html, /\/events\/2026-12-16\/space-coast-devs-monthly-meetup/);
+  assert.doesNotMatch(html, /\/events\/2026-12-16\/december-space-coast-devs-meetup/);
 });
