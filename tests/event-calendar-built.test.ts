@@ -38,20 +38,51 @@ test('November/December individual downloads match the same feed occurrence', ()
   assert.notEqual(values[0], values[1]);
 });
 
+const calendarProperty = (calendar: string, property: string) =>
+  calendar
+    .replace(/\r?\n[ \t]/g, '')
+    .split(/\r?\n/)
+    .find((line) => line.startsWith(`${property}:`))
+    ?.slice(property.length + 1);
+
+const anchorHref = (html: string, label: string) =>
+  [...html.matchAll(/<a\b[^>]*\bhref="([^"]*)"[^>]*>([^<]*)<\/a>/g)].find((match) =>
+    match[2].trim().endsWith(label)
+  )?.[1];
+
 test('exact December mirror is absent from aggregate but keeps its detail and individual download', () => {
-  assert.equal(mirrorPaths.size, 1);
-  const canonical = feed.split('BEGIN:VEVENT').filter((event) => /\/events\/316189328\//.test(event));
-  assert.equal(canonical.length, 1);
-  assert.equal(uid(canonical[0]), 'e--r3jPIJ5Xg-FdHQyxJwrXUoURSY2Ib0jYHOQ6iAOU@space-coast.dev');
-  assert.doesNotMatch(feed, /2004500909179/);
-  for (const path of mirrorPaths) {
-    const mirror = read(`${path}.ics`);
-    assert.match(mirror, /2004500909179/);
-    const mirrorUid = uid(mirror);
-    assert.ok(mirrorUid);
-    assert.ok(!feedUids.includes(mirrorUid));
-    assert.match(read(`${path}/index.html`), /2004500909179/);
-  }
+  assert.equal(mirrorRecords.length, 1);
+  const canonicalPath = '2026-12-16/space-coast-devs-monthly-meetup';
+  const canonicalUid = uid(read(`${canonicalPath}.ics`));
+  assert.equal(canonicalUid, 'e--r3jPIJ5Xg-FdHQyxJwrXUoURSY2Ib0jYHOQ6iAOU@space-coast.dev');
+  assert.equal(feedUids.filter((value) => value === canonicalUid).length, 1);
+
+  const [{ start, slug, sourceUrl }] = mirrorRecords;
+  const path = `${start.slice(0, 10)}/${slug}`;
+  const calendar = read(`${path}.ics`);
+  const mirrorUid = uid(calendar);
+  assert.ok(mirrorUid);
+  assert.ok(!feedUids.includes(mirrorUid));
+  assert.equal(calendarProperty(calendar, 'URL'), sourceUrl);
+
+  const detail = read(`${path}/index.html`);
+  const sourceHref = sourceUrl.replace(
+    /[&"<>]/g,
+    (character: string) =>
+      ({
+        '&': '&amp;',
+        '"': '&quot;',
+        '<': '&lt;',
+        '>': '&gt;',
+      })[character]!
+  );
+  assert.equal(anchorHref(detail, 'View event source'), sourceHref);
+  assert.equal(anchorHref(detail, 'Add to calendar'), `/events/${path}.ics`);
+  assert.equal(anchorHref(detail, 'All events'), '/events');
+  assert.equal(
+    anchorHref(read(`${canonicalPath}/index.html`), 'All events'),
+    '/events#event-2026-12-16-space-coast-devs-monthly-meetup'
+  );
 });
 
 test('every other individual ICS uses an identity from the feed', () => {
