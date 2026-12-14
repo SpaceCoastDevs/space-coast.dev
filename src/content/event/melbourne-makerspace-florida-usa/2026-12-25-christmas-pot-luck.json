@@ -1,0 +1,19 @@
+{
+  "sourceIdentity": {
+    "provider": "meetup",
+    "id": "317761747"
+  },
+  "slug": "christmas-pot-luck",
+  "title": "Christmas Pot Luck",
+  "start": "2026-12-25T16:00:00-05:00",
+  "end": "2026-12-25T19:00:00-05:00",
+  "attendanceMode": "inPerson",
+  "organizer": {
+    "name": "Melbourne Makerspace (Florida USA)",
+    "url": "https://www.meetup.com/melbourne-makerspace-florida-usa/"
+  },
+  "sourceUrl": "https://www.meetup.com/melbourne-makerspace-florida-usa/events/317761747/",
+  "description": "Melbourne Makerspace is hosting a Holiday Pot-Luck dinner on the afternoon/evening of December 25th for our members.\n\nSome main dishes will be provided. If you can, please bring something to share. We can always use side dishes and desserts. Additional main dishes are appreciated too!\n\nPlease RSVP.\n\nIf you have any questions or want to let us know what you are bringing, let us know at events@melbournemakerspace.org",
+  "imageUrl": "/event-images/source-f5767ff278039612.jpg",
+  "tags": ["community"]
+}
