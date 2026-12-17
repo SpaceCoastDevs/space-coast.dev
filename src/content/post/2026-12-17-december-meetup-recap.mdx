@@ -1,0 +1,42 @@
+---
+publishDate: 2026-12-17T12:00:00Z
+title: December Meetup Recap — Hashrope and Fantasy Football Awards
+excerpt: Try Muntaser Syed’s Hashrope lab, see how Danny Reguero runs FFAwards for about $12 a year, and catch up on our plans for 2027.
+category: Events
+tags:
+  - meetups
+  - community
+slug: december-2026-meetup-recap
+image: ~/assets/images/december-2026-meetup.webp
+---
+
+Thanks to everyone who joined us at Protowork Studio Hangout on December 16! We wrapped up the year with two questions. How do you hash part of a string that keeps changing? And how do you prove to your fantasy football league that someone’s kicker is carrying their team?
+
+<div class="not-prose my-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
+  <img src="/images/december-2026/conversation-5.webp" alt="Three attendees chatting at a booth before the talks" width="800" height="800" loading="lazy" decoding="async" class="w-full rounded-md" />
+  <img src="/images/december-2026/conversation-6.webp" alt="Space Coast Devs members catching up in small groups at Protowork Studio Hangout" width="800" height="800" loading="lazy" decoding="async" class="w-full rounded-md" />
+</div>
+
+## One data structure, four languages
+
+[Muntaser Syed](https://www.linkedin.com/in/muntasersyed/) showed us Hashrope, a data structure that lets you edit a sequence, keep earlier versions, and get the hash of a substring in O(log n) time.
+
+Start with the [live demo](https://hashrope.lovable.app/) and watch the tree change as you edit the text. Then try the exercises in the lab or explore the implementations in Python, Rust, Java, and TypeScript.
+
+- [View Muntaser’s slides](https://docs.google.com/presentation/d/1CxWg1zghImsDnpphB4szBvymeBavyrf0/edit?slide=id.p1#slide=id.p1)
+- [Run the hands-on lab in Google Colab](https://colab.research.google.com/github/jemsbhai/hashrope-lab/blob/main/hashrope-hands-on-lab.ipynb)
+- [Browse the lab repository on GitHub](https://github.com/jemsbhai/hashrope-lab/)
+
+## Running My Side Project for Free\*
+
+[Danny Reguero](https://daniel.reguero.dev/) wanted better stats for trash talk. Yahoo showed him how many points each player scored, but he wanted to know how much of a team’s score came from each position. That’s the question behind [FFAwards](https://ffawards.app/), which turns fantasy football stats into weekly and season awards.
+
+The asterisk? Danny pays $12 a year for the domain. At his current traffic, his AWS bill is about $0. [Danny’s slides](https://docs.google.com/presentation/d/1m-3gSd_rOioxlCAl0Lv6YSW1x1mNZFgzXnV68_i1-5U/edit?usp=sharing) walk through how CloudFront serves his React app from S3 and how API Gateway calls an Express backend on Lambda, with DynamoDB for storage.
+
+## Looking ahead to 2027
+
+We’re still waiting to confirm the dates and venue for our 2027 meetups. We’re considering a move from Meetup to Luma or an event tool we build ourselves. We haven’t picked a platform yet.
+
+We’re also planning an opt-in email newsletter. That way, you can tell us which email address works best for you, and we can send meetup dates, last-minute changes, and speaker links directly to your inbox.
+
+Thanks again to Muntaser and Danny for sharing their work, and to everyone who came out this year. See you in 2027!
