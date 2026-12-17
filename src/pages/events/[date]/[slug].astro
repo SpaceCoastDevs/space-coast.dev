@@ -2,7 +2,8 @@
 import { isStormCancelledEvent } from '~/utils/event-cancellation';
 import type { GetStaticPaths, InferGetStaticPropsType } from 'astro';
 import PageLayout from '~/layouts/PageLayout.astro';
-import { getAllEvents, getEventCostLabel, isFeaturedEvent } from '~/utils/events';
+import { isInAggregatedEventListings } from '~/utils/event-calendar';
+import { getAllEvents, getEventAnchorId, getEventCostLabel, isFeaturedEvent } from '~/utils/events';
 
 export const prerender = true;
 
@@ -34,6 +35,7 @@ const formatter = new Intl.DateTimeFormat('en-US', {
   timeZoneName: 'short',
 });
 const eventDate = data.start.slice(0, 10);
+const allEventsHref = isInAggregatedEventListings(data) ? `/events#${getEventAnchorId(event)}` : '/events';
 const eventSchema = {
   '@context': 'https://schema.org',
   '@type': 'Event',
@@ -76,7 +78,7 @@ const eventSchemaJson = JSON.stringify(eventSchema).replace(/</g, '\\u003c');
   </Fragment>
   <section class="py-12 md:py-20">
     <article class="mx-auto max-w-3xl px-4 sm:px-6">
-      <a class="text-sm text-primary hover:underline" href={`/events#event-${eventDate}-${data.slug}`}>← All events</a>
+      <a class="text-sm text-primary hover:underline" href={allEventsHref}>← All events</a>
       {
         isFeaturedEvent(event) && (
           <p class="mt-4 w-fit rounded-full bg-[#1967d2] px-3 py-1 text-sm font-bold uppercase tracking-wide text-white">

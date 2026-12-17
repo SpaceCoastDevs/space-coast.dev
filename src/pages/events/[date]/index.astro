@@ -2,12 +2,12 @@
 import { isStormCancelledEvent } from '~/utils/event-cancellation';
 import type { GetStaticPaths, InferGetStaticPropsType } from 'astro';
 import PageLayout from '~/layouts/PageLayout.astro';
-import { eventOccursOnDate, getAllEvents, getEventDates, getEventPermalink, isFeaturedEvent } from '~/utils/events';
+import { eventOccursOnDate, getListedEvents, getEventDates, getEventPermalink, isFeaturedEvent } from '~/utils/events';
 
 export const prerender = true;
 
 export const getStaticPaths = (async () => {
-  const events = await getAllEvents();
+  const events = await getListedEvents();
   const dates = [...new Set(events.flatMap(getEventDates))];
   return dates.map((date) => ({
     params: { date },

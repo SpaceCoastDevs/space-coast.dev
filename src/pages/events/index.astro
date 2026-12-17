@@ -3,7 +3,7 @@ import { isStormCancelledEvent } from '~/utils/event-cancellation';
 import PageLayout from '~/layouts/PageLayout.astro';
 import {
   eventOccursOnDate,
-  getAllEvents,
+  getListedEvents,
   getEventAnchorId,
   getEventCostLabel,
   getEventDates,
@@ -14,7 +14,7 @@ import {
 
 export const prerender = false;
 
-const events = await getAllEvents();
+const events = await getListedEvents();
 const easternDate = (date: Date): string => {
   const parts = new Intl.DateTimeFormat('en-CA', {
     timeZone: 'America/New_York',
